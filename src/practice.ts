@@ -55,7 +55,28 @@ class foodProduct extends MainProduct {
     }
 }
 
+class DigitalProduct extends MainProduct {
+    constructor(title: string, description: string, _price: number, brand: string, _quantity: number,  public batteryCapacity: number, image?: string) {
+        super(title, brand, _price, _quantity, description, image, batteryCapacity);
+    }
+
+    override get showInfo():object {
+        return {
+            title: this.title,
+            brand: this.brand,
+            price: this._price,
+            description: this.description,
+            image: this.image,
+            quanity: this._quantity,
+            batteryCapacity: this.batteryCapacity
+        }
+    }
+}
+
 MainProduct.discount = 10;
 
 const rice = new foodProduct("Rice", "White Rice", 25000, "Tarem", 3)
 console.log(rice.calculatedPrice)
+
+const mobile = new DigitalProduct("A02", "Samsung", 50000, "Samsung", 1, 2500)
+console.log(mobile.showInfo)
