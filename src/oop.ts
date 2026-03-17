@@ -29,8 +29,6 @@ console.log(rect2);
 
 
 class Product {
-
-
     constructor(public title: string,
                 public price: number,
                 public discount: number,
