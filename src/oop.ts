@@ -1,3 +1,8 @@
+const enum Category {
+    Hygene = 'Hygene',
+    Digital = 'Digital',
+}
+
 class Rectangle {
     width: number;
     length: number;
@@ -24,25 +29,34 @@ console.log(rect2);
 
 
 class Product {
-    title: string;
-    price: number;
-    discount: number;
-    stock: number;
 
-    constructor(title: string, price: number, discount: number, stock: number) {
-        this.title = title;
-        this.price = price;
-        this.discount = discount;
-        this.stock = stock;
+
+    constructor(public title: string,
+                public price: number,
+                public discount: number,
+                readonly category: Category,
+                private readonly _stock: number,
+
+                // After Of all parameters ( Optional Parameters )
+                public image?: string,
+    ) {
+    }
+
+    getStock(): number {
+        return this._stock;
     }
 
     getFinalPrice() {
         const discountedAmount =
-            (this.price * this.discount) / this.stock;
+            (this.price * this.discount) / this._stock;
 
         return this.price - discountedAmount;
     }
 }
 
-const prod1 = new Product("Pen", 2000, 20, 1);
-con
+const prod1 = new Product("Pen", 2000, 20, 1, Category.Hygene);
+const finalPrice = prod1.getFinalPrice();
+console.log(finalPrice);
+console.log(prod1.getStock());
+
+// prod1.category = Category.Digital;
