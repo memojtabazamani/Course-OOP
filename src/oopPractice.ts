@@ -1,10 +1,13 @@
-/*class Machine {
+class Machine {
+    private static _quantity = 0;
+
     constructor(
         public title: string,
         public year: number,
         public speed: number,
         private _millage?: number,
     ) {
+        Machine._quantity++;
     }
 
     get showFullInfoOfMachine(): string {
@@ -18,10 +21,14 @@
     }
 
     set millage(value: number) {
-        if(value < 0) {
+        if (value < 0) {
             throw new Error("Millage is less than 0");
         }
         this._millage = value;
+    }
+
+    static get quantity(): number {
+        return Machine._quantity;
     }
 }
 
@@ -31,8 +38,15 @@ const ford = new Machine(
     110
 )
 ford.millage = 15;
-console.log(ford.showFullInfoOfMachine);
-console.log(ford.ageOfMachine);*/
+const bugatti = new Machine(
+    "Bugatti",
+    2020,
+    350
+);
+bugatti.millage = 9;
+console.log(Machine.quantity);
+// console.log(ford.showFullInfoOfMachine);
+// console.log(ford.ageOfMachine);
 
 // class Circle {
 //     static pi = 3.14;
