@@ -34,7 +34,7 @@ class Product {
     constructor(public title: string,
                 public price: number,
                 public discount: number,
-                readonly category: Category,
+                public category: Category,
                 private readonly _stock: number,
 
                 // After Of all parameters ( Optional Parameters )
@@ -69,7 +69,7 @@ class Product {
     }
 }
 
-const prod1 = new Product("Pen", 2000, 20, 1, Category.Hygene);
+const prod1 = new Product("Pen", 2000, 20, Category.Digital, 3);
 const finalPrice = prod1.getFinalPrice();
 console.log(finalPrice);
 console.log(prod1.stock);

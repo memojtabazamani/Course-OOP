@@ -27,25 +27,44 @@ class Product {
     price;
     discount;
     category;
-    stock;
-    constructor(title, price, discount, stock, category) {
+    _stock;
+    image;
+    constructor(title, price, discount, category, _stock, 
+    // After Of all parameters ( Optional Parameters )
+    image) {
         this.title = title;
         this.price = price;
         this.discount = discount;
         this.category = category;
-        this.stock = stock;
+        this._stock = _stock;
+        this.image = image;
     }
-    getStock() {
-        return this.stock;
+    // getStock(): number {
+    //     return this._stock;
+    // }
+    // Getter
+    get stock() {
+        return this._stock;
+    }
+    // Setter
+    set stock(newStock) {
+        if (newStock >= 0) {
+            this.stock = newStock;
+        }
+        else {
+            throw new Error("Invalid stock number");
+        }
     }
     getFinalPrice() {
-        const discountedAmount = (this.price * this.discount) / this.stock;
+        const discountedAmount = (this.price * this.discount) / this._stock;
         return this.price - discountedAmount;
     }
 }
-const prod1 = new Product("Pen", 2000, 20, 1, Category.Hygene);
+const prod1 = new Product("Pen", 2000, 20, Category.Digital, 3);
 const finalPrice = prod1.getFinalPrice();
 console.log(finalPrice);
-console.log(prod1.getStock());
+console.log(prod1.stock);
+prod1.stock = 2;
+console.log(prod1.stock);
 // prod1.category = Category.Digital;
 //# sourceMappingURL=oop.js.map
