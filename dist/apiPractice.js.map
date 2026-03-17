@@ -1,0 +1,1 @@
+{"version":3,"file":"apiPractice.js","sourceRoot":"","sources":["../src/apiPractice.ts"],"names":[],"mappings":";;AAQA,MAAM,eAAe,GAEhB;IACD,MAAM,EAAE,SAAS;IACjB,IAAI,EAAE;QACF,IAAI,EAAE,aAAa;KACtB;CACJ,CAAA;AAED,MAAM,aAAa,GAAqB;IACpC,MAAM,EAAE,OAAO;IACf,YAAY,EAAE,sBAAsB;CACvC,CAAA;AAED,OAAO,CAAC,GAAG,CAAC,eAAe,CAAC,CAAC;AAC7B,OAAO,CAAC,GAAG,CAAC,aAAa,CAAC,CAAC"}
