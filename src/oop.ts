@@ -42,9 +42,24 @@ class Product {
     ) {
     }
 
-    getStock(): number {
+    // getStock(): number {
+    //     return this._stock;
+    // }
+
+    // Getter
+    get stock(): number {
         return this._stock;
     }
+
+    // Setter
+    set stock(newStock: number) {
+        if(newStock >= 0) {
+            this.stock = newStock;
+        } else {
+            throw new Error("Invalid stock number");
+        }
+    }
+
 
     getFinalPrice() {
         const discountedAmount =
@@ -57,6 +72,7 @@ class Product {
 const prod1 = new Product("Pen", 2000, 20, 1, Category.Hygene);
 const finalPrice = prod1.getFinalPrice();
 console.log(finalPrice);
-console.log(prod1.getStock());
-
+console.log(prod1.stock);
+prod1.stock = 2;
+console.log(prod1.stock);
 // prod1.category = Category.Digital;
