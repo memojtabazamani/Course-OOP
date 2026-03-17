@@ -1,15 +1,31 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-// Tuple
-let user = ["Arash", 34];
-// Enum
-var UserType;
-(function (UserType) {
-    UserType[UserType["Admin"] = 0] = "Admin";
-    UserType[UserType["User"] = 1] = "User";
-    UserType[UserType["CopyWriter"] = 2] = "CopyWriter";
-})(UserType || (UserType = {}));
-console.log(UserType.Admin);
-console.log(UserType.User);
-console.log(UserType.CopyWriter);
+const convertDistance = (value) => {
+    if (typeof value === 'number') {
+        return value * 1.6;
+    }
+    else {
+        return +value * 1.6;
+    }
+};
+convertDistance("2");
+// Intersection Types
+const machine = {
+    wash() {
+        console.log('wash');
+    },
+    dry() {
+        console.log('dry');
+    }
+};
+console.log(machine);
+const user = {
+    sayHello() {
+        console.log('sayHello');
+    },
+    sayBye() {
+        console.log('sayBye');
+    }
+};
+console.log(user.sayHello());
 //# sourceMappingURL=index.js.map
