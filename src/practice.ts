@@ -61,15 +61,50 @@ class DigitalProduct extends MainProduct {
     }
 
     override get showInfo():object {
-        return {
-            title: this.title,
-            brand: this.brand,
-            price: this._price,
-            description: this.description,
-            image: this.image,
-            quanity: this._quantity,
+        const newInfo = {
+            ...super.showInfo,
             batteryCapacity: this.batteryCapacity
         }
+        return newInfo;
+    }
+}
+
+class ArtProduct extends MainProduct {
+    private static _maximumDiscount:number = 100000;
+    constructor(title: string, description: string, _price: number, brand: string, _quantity: number,  public author: string, image?: string) {
+        super(title, brand, _price, _quantity, description, image, author);
+    }
+
+    override get showInfo() {
+        const newInfo = {
+            ...super.showInfo,
+            author: this.author
+        }
+        return newInfo;
+    }
+
+    static get maximumDiscount() {
+        return ArtProduct._maximumDiscount
+    }
+
+    static set maximumDiscount(newMaximumDiscount: number) {
+        if(newMaximumDiscount >= 0) {
+            ArtProduct._maximumDiscount = newMaximumDiscount;
+        } else {
+            throw new Error("Value must be positive integer");
+        }
+    }
+
+    override get finalPrice() {
+        const discAcmount = (this._price * MainProduct.discount) / 100;
+
+        if(discAcmount <= ArtProduct.maximumDiscount) {
+            return this.price - discAcmount
+        } else {
+            return this.price - ArtProduct.maximumDiscount;
+        }
+
+        return this._price - discAcmount
     }
 }
 
@@ -80,3 +115,6 @@ console.log(rice.calculatedPrice)
 
 const mobile = new DigitalProduct("A02", "Samsung", 50000, "Samsung", 1, 2500)
 console.log(mobile.showInfo)
+
+const paint = new ArtProduct("Monaliza", "Monaliza art", 7850000, "Davinichi", 1, "Davinichi");
+console.log(paint.showInfo);
